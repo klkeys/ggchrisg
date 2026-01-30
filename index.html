@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gignoux Lab Website</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #ffef96; /* Fun background color */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            font-family: sans-serif;
+        }
+
+        /* The 5x5 Grid Container */
+        .grid-container {
+            display: grid;
+            /* 5 columns of equal width */
+            grid-template-columns: repeat(5, 100px); 
+            /* 5 rows of equal height */
+            grid-template-rows: repeat(5, 100px); 
+            gap: 10px;
+        }
+
+        /* The Individual Tile Styling */
+        .tile {
+            width: 100px;
+            height: 100px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 10px;
+            
+            /* Point to your local image file */
+            background-image: url('inst/professional.png'); 
+            
+            /* Fallback color if image is missing */
+            background-color: orange; 
+        }
+
+        /* The Spin Animation */
+        .spinning {
+            /* 0.5 revolutions per second = 1 full revolution every 2 seconds.
+               'linear' ensures constant speed without speeding up or slowing down.
+            */
+            animation: spin 2s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Overlay for the "Click to Start" button */
+        #overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+            cursor: pointer;
+        }
+
+        #start-btn {
+            padding: 20px 40px;
+            font-size: 2rem;
+            background: #ff0055;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            box-shadow: 0 0 20px #ff0055;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" loop>
+        <source src="hamster.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="overlay">
+        <button id="start-btn">Click to Party 🐹</button>
+    </div>
+
+    <div class="grid-container" id="grid">
+        </div>
+
+    <script>
+        const grid = document.getElementById('grid');
+        const overlay = document.getElementById('overlay');
+        const audio = document.getElementById('bg-music');
+        
+        // 1. Generate the 5x5 Grid (25 tiles)
+        for (let i = 0; i < 25; i++) {
+            const tile = document.createElement('div');
+            tile.classList.add('tile');
+            grid.appendChild(tile);
+        }
+
+        // 2. Handle the Click to Start
+        // (Browsers require interaction to play audio)
+        overlay.addEventListener('click', () => {
+            // Hide the overlay
+            overlay.style.display = 'none';
+            
+            // Start the music
+            audio.play().catch(e => console.log("Audio failed to play: " + e));
+            
+            // Start the spinning animation on all tiles
+            const tiles = document.querySelectorAll('.tile');
+            tiles.forEach(tile => {
+                tile.classList.add('spinning');
+            });
+        });
+    </script>
+
+</body>
+</html>
